@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>灭火预案智能查询</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="页面标题">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 3.2 5.7 6v5.3c0 4.1 2.6 7.8 6.3 9.4 3.7-1.6 6.3-5.3 6.3-9.4V6L12 3.2Zm0 2.2 4.4 1.9v4c0 3-1.7 5.8-4.4 7.2-2.7-1.4-4.4-4.2-4.4-7.2v-4L12 5.4Z" />
+          </svg>
+        </div>
+        <div>
+          <h1>灭火预案智能查询</h1>
+          <p id="healthText">本机 SQLite / Kimi</p>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="查询工作区">
+        <aside class="rail" aria-label="示例问题">
+          <div class="rail-section">
+            <p class="eyebrow">示例</p>
+            <button class="example" type="button">查询常州工学院新北校区的水源信息</button>
+            <button class="example" type="button">统计各类灭火措施出现次数</button>
+            <button class="example" type="button">查询爱心敬老院的重点部位和主要危险性</button>
+          </div>
+          <div class="rail-section">
+            <p class="eyebrow">状态</p>
+            <ol class="steps" id="steps">
+              <li data-stage="understanding"><span></span>理解问题</li>
+              <li data-stage="generating_sql"><span></span>生成 SQL</li>
+              <li data-stage="validating_sql"><span></span>校验 SQL</li>
+              <li data-stage="querying_database"><span></span>查询数据库</li>
+              <li data-stage="rendering_result"><span></span>整理结果</li>
+            </ol>
+          </div>
+        </aside>
+
+        <section class="mainpane">
+          <form class="composer" id="queryForm">
+            <label for="questionInput">查询内容</label>
+            <div class="input-row">
+              <textarea
+                id="questionInput"
+                name="question"
+                rows="3"
+                placeholder="输入一个灭火预案相关问题"
+                required
+              ></textarea>
+              <button class="send-button" type="submit" title="发送查询" aria-label="发送查询">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4.2 11.1 18 5.2c.7-.3 1.4.4 1.1 1.1L13.2 20c-.3.8-1.4.7-1.6-.1l-1.1-5.2-5.2-1.1c-.8-.2-.9-1.3-.1-1.6Zm7.5 2.1 1 4.5 4.2-9.8-9.8 4.2 4.6 1.1Z" />
+                </svg>
+                查询
+              </button>
+            </div>
+          </form>
+
+          <div class="process-line" id="processLine" aria-live="polite">等待查询</div>
+
+          <section class="result-area" id="resultArea" aria-label="查询结果">
+            <div class="empty-state">
+              <p>输入问题后，结果会显示在这里。</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
